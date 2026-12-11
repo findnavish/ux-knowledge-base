@@ -1,0 +1,87 @@
+{
+  "slug": "ask-observe-measure",
+  "title": "UX research: ask, observe, and measure",
+  "summary": "Opinions, observed behavior, and numbers answer different questions. Learn which evidence your next design decision needs.",
+  "takeaway": "Match the evidence to the question: what people say, what they do, why something happens, or how often it happens. These choices work together; no single method answers everything.",
+  "added": "2026-12-11",
+  "reviewed": "2026-12-11",
+  "tags": ["Research methods", "Evidence quality", "Usability testing"],
+  "source": {
+    "title": "When to Use Which User-Experience Research Methods",
+    "authors": ["Christian Rohrer"],
+    "publisher": "Nielsen Norman Group",
+    "url": "https://www.nngroup.com/articles/which-ux-research-methods/",
+    "published": "2022-07-17",
+    "last_reviewed": "2026-07-15"
+  },
+  "sections": [
+    {
+      "heading": "Make three choices before picking a method",
+      "kind": "source",
+      "steps": [
+        "Opinions or actions? Attitudinal research explores what people report, believe, or prefer. Behavioral research examines what they do. A positive opinion is not proof that someone can use a design.",
+        "Explanation or measurement? Qualitative research helps explore how and why. Quantitative research measures things such as task success, time, or reported satisfaction. Both opinions and actions can be studied in either way.",
+        "Which setting? Decide whether to observe everyday use, give a specific task, test part of an experience, or talk without using the product. The setting affects what you can learn."
+      ]
+    },
+    {
+      "heading": "Match your question to a starting method",
+      "kind": "application",
+      "paragraphs": [
+        "Use these as starting points, not fixed rules. A study can combine several kinds of evidence."
+      ],
+      "table": {
+        "headers": ["If you need to...", "Try this"],
+        "rows": [
+          ["Understand beliefs or past experiences", "Interview people. Explore their explanations, but remember that recollections are not direct observations of past behavior."],
+          ["Find where a design causes difficulty", "Run a usability test: observe people attempting realistic tasks and ask follow-up questions."],
+          ["Measure reported satisfaction", "Use a survey with consistent rating questions. A satisfaction score measures an attitude, not whether tasks are completed."],
+          ["Measure how well tasks are completed", "Run a usability benchmark: use defined tasks and measures, such as completion and time, under comparable conditions."],
+          ["Compare two live design options", "Use an appropriately planned A/B test with random assignment and a defined outcome. It can compare results, but usually does not explain the reason."],
+          ["Improve how content is organized", "Use card sorting to explore how people group information. Use tree testing to check whether they can find it in a proposed navigation structure."]
+        ]
+      }
+    },
+    {
+      "heading": "Choose the setting deliberately",
+      "kind": "source",
+      "items": [
+        "Everyday use: observe normal work to understand the surrounding tools, interruptions, and constraints. You gain context but control less of what happens.",
+        "A specific task: give participants a scenario to focus on one flow. Consistent tasks help comparisons, but may miss difficulties outside that scenario.",
+        "Part of the experience: test a concept, content grouping, or navigation structure. This cannot tell you whether the complete product works well.",
+        "No product use: discuss needs, beliefs, or impressions. Useful for understanding people, but not proof that they can use an interface."
+      ]
+    },
+    {
+      "heading": "Example: people like checkout, but purchases fall",
+      "kind": "application",
+      "paragraphs": [
+        "Imagine customers describe a checkout redesign as simpler, while recorded purchases decline. These signals do not establish the cause. Here is how we would investigate:"
+      ],
+      "steps": [
+        "Check the measurement. Confirm that completed purchases are recorded correctly and inspect where the pattern changes.",
+        "Watch realistic checkout tasks. Look for issues such as unclear delivery costs or payment errors. Treat each explanation as something to investigate, not an established finding.",
+        "Try a focused revision. If observation points to unclear costs, test a version that makes them easier to understand.",
+        "Measure the outcome. If a live experiment is appropriate, compare versions with random assignment and enough observations for a meaningful result. Keep checking for new usability problems."
+      ]
+    },
+    {
+      "heading": "Our recommendations",
+      "kind": "application",
+      "items": [
+        "Write the decision first: are we choosing a direction, improving a design, or measuring its performance?",
+        "Name the evidence you need. Do not use a preference survey as proof of usability, or a few observed sessions to claim how common a problem is.",
+        "Pair methods when they close a real gap. For example, use analytics to locate a drop-off and observation to investigate possible explanations.",
+        "Choose participants, measures, and a setting that fit the decision. Include relevant access needs and protect participant data.",
+        "Do not classify a study by its tool alone. Remote or unmoderated sessions can collect qualitative evidence, quantitative evidence, or both."
+      ]
+    },
+    {
+      "heading": "Keep in mind",
+      "kind": "application",
+      "paragraphs": [
+        "Method categories are guides, not hard boundaries. The same method can answer different questions depending on how the study is designed. Our checkout example is hypothetical, not a result from our own research."
+      ]
+    }
+  ]
+}
