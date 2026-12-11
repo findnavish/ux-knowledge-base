@@ -1,0 +1,32 @@
+{
+  "slug": "replace-with-unique-slug",
+  "title": "An original lesson-oriented title",
+  "summary": "One sentence about the decision this note helps with.",
+  "added": "2026-12-11",
+  "reviewed": "2026-12-11",
+  "tags": ["Research methods"],
+  "source": {
+    "title": "Original article title",
+    "authors": ["Author name"],
+    "publisher": "Publisher name",
+    "url": "https://example.com/replace-with-source",
+    "published": "2026-12-11"
+  },
+  "sections": [
+    {
+      "heading": "The idea to keep",
+      "kind": "source",
+      "paragraphs": ["Write your own concise synthesis after reading the source."]
+    },
+    {
+      "heading": "Put it to work",
+      "kind": "application",
+      "items": ["A practical question, checklist item, or clearly hypothetical example."]
+    },
+    {
+      "heading": "Limits and open questions",
+      "kind": "application",
+      "paragraphs": ["Explain what the source and this note do not establish."]
+    }
+  ]
+}

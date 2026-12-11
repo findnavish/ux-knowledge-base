@@ -1,0 +1,87 @@
+{
+  "slug": "ux-research-cheat-sheet",
+  "title": "Choose research by the decision, not the deliverable",
+  "summary": "A practical guide to deciding what to learn before building, while exploring solutions, and after launch.",
+  "added": "2026-12-11",
+  "reviewed": "2026-12-11",
+  "tags": ["Research methods", "Product discovery", "Usability testing"],
+  "source": {
+    "title": "UX Research Cheat Sheet",
+    "authors": ["Susan Farrell", "Maria Rosala"],
+    "publisher": "Nielsen Norman Group",
+    "url": "https://www.nngroup.com/articles/ux-research-cheat-sheet/",
+    "published": "2026-12-04"
+  },
+  "sections": [
+    {
+      "heading": "The idea to keep",
+      "kind": "source",
+      "paragraphs": [
+        "Research is a way to reduce uncertainty about a product decision, not a set of documents to produce. Begin with the question that could change your next move, then choose a method that can answer it.",
+        "NN/g groups research into Discover, Explore, Test, and Listen. These are useful lenses, not a mandatory sequence: one method can serve several stages, and learning after launch can reopen discovery."
+      ]
+    },
+    {
+      "heading": "Match the question to the evidence",
+      "kind": "source",
+      "paragraphs": [
+        "This condensed decision aid is our synthesis of the article, not a reproduction of its cheat sheet. The examples are starting points, not required activities."
+      ],
+      "table": {
+        "headers": ["Decision lens", "Question to resolve", "Useful starting evidence"],
+        "rows": [
+          ["Discover", "Is this a meaningful problem in people's real context?", "Observe work, interview users, and review existing research."],
+          ["Explore", "Which approach fits the task and how people organize information?", "Compare prototypes; use task analysis, card sorting, or tree testing as appropriate."],
+          ["Test", "Can intended users complete important tasks with this design?", "Observe task attempts; assess accessibility; benchmark outcomes when needed."],
+          ["Listen", "What changes or recurring problems deserve investigation?", "Review feedback, support patterns, search behavior, and product metrics."]
+        ]
+      }
+    },
+    {
+      "heading": "Principles worth carrying into projects",
+      "kind": "source",
+      "items": [
+        "Check the need before committing to a solution. Faster implementation does not make an unverified problem worth solving.",
+        "Test behavior, not just preference. Watch people attempt realistic tasks rather than treating approval of a concept as proof it works.",
+        "For usability improvements to an existing product, NN/g prioritizes qualitative usability testing when only one activity is possible. That recommendation is not a universal rule for every research question.",
+        "Combine complementary evidence. Analytics and experiments can expose patterns or differences, while qualitative research can help explain them. An expert review is useful but is not a substitute for observing users.",
+        "Make research continuous and actionable. Involve decision makers, connect findings to design choices, consider accessibility throughout, and protect participant data.",
+        "Use AI to support reviewed preparation and analysis, not to manufacture user evidence or remove the team from learning directly from people."
+      ]
+    },
+    {
+      "heading": "A small research brief",
+      "kind": "application",
+      "paragraphs": [
+        "Before choosing a method, answer these questions in a project brief. This is our working practice derived from the reading, not an NN/g template."
+      ],
+      "items": [
+        "Decision: What will we choose, change, or stop as a result?",
+        "Uncertainty: What do we currently assume, and what evidence would challenge it?",
+        "Participants and context: Whose tasks matter, and who might otherwise be excluded?",
+        "Method: What can this method reveal, and what will remain unknown?",
+        "Evidence and action: What will we record, who will review it, and how will it affect the next iteration?",
+        "Safeguards: What consent, data minimization, access controls, and approved tools are needed?"
+      ]
+    },
+    {
+      "heading": "Worked example: a confusing onboarding flow",
+      "kind": "application",
+      "paragraphs": [
+        "Suppose a team proposes an AI assistant because people abandon onboarding. The abandonment metric identifies a symptom; it does not establish that an assistant is the right remedy.",
+        "Start by reviewing support themes and observing relevant users attempting setup. If unfamiliar terminology is the obstacle, explore clearer labels and a simpler flow alongside the assistant concept. Compare realistic task attempts, not votes for a preferred mockup.",
+        "Evaluate the promising approach for task completion and accessibility, then monitor whether the original problem persists after release. These are hypothetical steps, not findings from an actual study."
+      ]
+    },
+    {
+      "heading": "Limits and open questions",
+      "kind": "application",
+      "items": [
+        "This is a secondary learning note from one practitioner article, not independent research or evidence about our own users.",
+        "The article is a method-selection overview. A real study still needs an appropriate protocol, recruitment strategy, analysis plan, and ethical handling of data.",
+        "We have not evaluated the article's linked resources. Follow the original source for further reading rather than treating every linked claim as independently verified.",
+        "For future reading: how should we select participants, assess evidence quality, and decide when we have learned enough to act?"
+      ]
+    }
+  ]
+}
