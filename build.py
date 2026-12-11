@@ -11,7 +11,7 @@ from urllib.parse import urlsplit
 
 
 ROOT = Path(__file__).resolve().parent
-KINDS = {"source": "Source synthesis", "application": "Our application"}
+KINDS = {"source", "application"}
 
 
 def text(value):
@@ -34,7 +34,7 @@ def load_notes(folder):
     notes = []
     for path in sorted(folder.glob("*.json")):
         note = json.loads(path.read_text(encoding="utf-8"))
-        for field in ("slug", "title", "summary", "added", "reviewed"):
+        for field in ("slug", "title", "summary", "takeaway", "added", "reviewed"):
             require_string(note.get(field), f"{path.name}: {field}")
         if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", note["slug"]):
             raise ValueError(f"{path.name}: unsafe slug")
@@ -58,9 +58,9 @@ def load_notes(folder):
             require_string(section.get("heading"), f"{path.name}: section heading")
             if section.get("kind") not in KINDS:
                 raise ValueError(f"{path.name}: label each section source or application")
-            if not any(section.get(key) for key in ("paragraphs", "items", "table")):
+            if not any(section.get(key) for key in ("paragraphs", "items", "steps", "table")):
                 raise ValueError(f"{path.name}: empty section")
-            for key in ("paragraphs", "items"):
+            for key in ("paragraphs", "items", "steps"):
                 if key in section:
                     require_strings(section[key], f"{path.name}: {key}")
             if "table" in section:
@@ -100,18 +100,20 @@ def page(title, description, body, prefix=""):
     <nav aria-label="Main"><a href="{prefix or './'}#library">The library</a><a href="{prefix or './'}#approach">Our approach</a></nav>
   </header>
   <main id="main" class="wrap">{body}</main>
-  <footer class="wrap site-footer"><span>UX Fieldnotes / A living reference</span><span>Original notes. Credited sources. Continuous learning.</span></footer>
+  <footer class="wrap site-footer"><span>UX Fieldnotes / A living reference</span><span>Learn clearly. Design thoughtfully. Keep improving.</span></footer>
 </body>
 </html>
 """
 
 
 def render_section(section):
-    result = f'<section class="note-section"><p class="eyebrow">{KINDS[section["kind"]]}</p><h2>{text(section["heading"])}</h2>'
+    result = f'<section class="note-section"><h2>{text(section["heading"])}</h2>'
     for paragraph in section.get("paragraphs", []):
         result += f"<p>{text(paragraph)}</p>"
     if "items" in section:
         result += "<ul>" + "".join(f"<li>{text(item)}</li>" for item in section["items"]) + "</ul>"
+    if "steps" in section:
+        result += '<ol class="practical-steps">' + "".join(f"<li>{text(step)}</li>" for step in section["steps"]) + "</ol>"
     if "table" in section:
         table = section["table"]
         result += f'<div class="table-scroll" role="region" aria-label="{text(section["heading"])}" tabindex="0"><table>'
@@ -134,21 +136,23 @@ def render_note(note):
     <article class="note">
       <a class="back-link" href="../../#library">&larr; Back to the library</a>
       <header class="note-header">
-        <p class="eyebrow">Reading note / {text(note["added"])}</p>
+        <p class="eyebrow">Our UX playbook / {text(note["added"])}</p>
         <h1>{text(note["title"])}</h1>
         <p class="lede">{text(note["summary"])}</p>
         <div class="tags">{tags}</div>
       </header>
-      <aside class="source-box" aria-label="Original source">
-        <p class="eyebrow">Start with the source</p>
-        <a class="source-title" href="{text(source["url"])}">{text(source["title"])} &nearr;</a>
-        <p>{text(", ".join(source["authors"]))} / {text(source["publisher"])}</p>
-        <p class="small">Source page dated <time datetime="{source["published"]}">{source["published"]}</time>.
-        Reviewed <time datetime="{note["reviewed"]}">{note["reviewed"]}</time>.</p>
-        <p class="small">An independent, original synthesis. Not a reproduction, endorsement, or substitute for the article.
-        Application sections are our interpretation, not the authors' research findings.</p>
+      <aside class="takeaway" aria-labelledby="takeaway-title">
+        <h2 id="takeaway-title">The short version</h2>
+        <p>{text(note["takeaway"])}</p>
       </aside>
       {"".join(render_section(section) for section in note["sections"])}
+      <footer class="note-reference" aria-label="Reference">
+        <p class="small">Our learning and recommendations, informed by
+        <a class="source-title" href="{text(source["url"])}">{text(source["title"])}</a>
+        by {text(", ".join(source["authors"]))}, {text(source["publisher"])}.</p>
+        <p class="small">Source dated <time datetime="{source["published"]}">{source["published"]}</time>.
+        Guide reviewed <time datetime="{note["reviewed"]}">{note["reviewed"]}</time>.</p>
+      </footer>
       <a class="back-link" href="../../#library">&larr; Explore the library</a>
     </article>"""
     return page(note["title"], note["summary"], body, "../../")
@@ -160,17 +164,17 @@ def render_index(notes):
     cards = []
     for index, note in enumerate(notes, 1):
         search_text = " ".join(
-            [note["title"], note["summary"], *note["tags"], note["source"]["title"], note["source"]["publisher"]]
+            [note["title"], note["summary"], note["takeaway"], *note["tags"], note["source"]["title"], note["source"]["publisher"]]
             + [str(value) for section in note["sections"] for value in section.values()]
         )
         tags = "".join(f'<span class="tag">{text(tag)}</span>' for tag in note["tags"])
         cards.append(f"""
         <article class="note-card" data-note data-search="{text(search_text)}" data-tags="{text(json.dumps(note["tags"]))}">
-          <div class="card-top"><span class="eyebrow">Reading note {index:02d}</span><time datetime="{note["added"]}">{note["added"]}</time></div>
+          <div class="card-top"><span class="eyebrow">Practical guide {index:02d}</span><time datetime="{note["added"]}">{note["added"]}</time></div>
           <h3><a href="notes/{note["slug"]}/">{text(note["title"])}</a></h3>
           <p>{text(note["summary"])}</p>
           <div class="tags">{tags}</div>
-          <div class="card-bottom"><span>Source: {text(note["source"]["publisher"])}</span><a href="notes/{note["slug"]}/" aria-label="Read {text(note["title"])}">Read note &rarr;</a></div>
+          <div class="card-bottom"><a href="notes/{note["slug"]}/" aria-label="Read {text(note["title"])}">Read the guide &rarr;</a></div>
         </article>""")
     count = len(notes)
     body = f"""
@@ -178,14 +182,14 @@ def render_index(notes):
       <div>
         <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> A growing UX knowledge base</p>
         <h1 id="hero-title">Better questions.<br><em>Better experiences.</em></h1>
-        <p class="lede">Ideas worth keeping. Research worth applying.<br>A working library of UX lessons, one thoughtful read at a time.</p>
+        <p class="lede">Our UX learning, made practical.<br>Clear explanations, useful examples, and suggestions for your next design decision.</p>
         <a class="button" href="#library">Explore the fieldnotes <span aria-hidden="true">&darr;</span></a>
       </div>
       <aside class="hero-aside" aria-label="Library snapshot">
         <span class="aside-index">THE COLLECTION / ALWAYS GROWING &rarr;</span>
         <p class="aside-quote">Read.<br>Connect.<br><span>Put it to work.</span></p>
-        <div class="stats"><div><strong>{count:02d}</strong><span>{"reference" if count == 1 else "references"}</span></div><div><strong>{len(topics):02d}</strong><span>topics</span></div></div>
-        <p class="small">Built to grow with every article and every better question.</p>
+        <div class="stats"><div><strong>{count:02d}</strong><span>{"guide" if count == 1 else "guides"}</span></div><div><strong>{len(topics):02d}</strong><span>topics</span></div></div>
+        <p class="small">A growing playbook for making better design decisions.</p>
       </aside>
     </section>
     <section id="library" class="library" aria-labelledby="library-title">
@@ -200,14 +204,14 @@ def render_index(notes):
       <div id="empty-state" class="empty-state" hidden><h3>No matching notes yet.</h3><p>Try a broader term or another topic.</p><button id="clear-filters" type="button">Clear filters</button></div>
     </section>
     <section id="approach" class="approach" aria-labelledby="approach-title">
-      <div><p class="eyebrow">How we learn</p><h2 id="approach-title">A reference.<br>Not a scrapbook.</h2></div>
+      <div><p class="eyebrow">Our approach</p><h2 id="approach-title">Understand it.<br>Put it to work.</h2></div>
       <div class="approach-steps">
-        <div><span class="eyebrow">01 / Understand</span><h3>Keep the source in view.</h3><p>Every note credits the original article and records when it was reviewed.</p></div>
-        <div><span class="eyebrow">02 / Distill</span><h3>Make the lesson useful.</h3><p>Original synthesis, decision aids, and explicit limits. No copied articles or borrowed certainty.</p></div>
-        <div><span class="eyebrow">03 / Apply</span><h3>Separate ideas from evidence.</h3><p>Practical examples are labeled as our interpretation. Real project findings need real research.</p></div>
+        <div><span class="eyebrow">01 / Understand</span><h3>Get the main idea.</h3><p>Start with a short takeaway. Explain unfamiliar terms in everyday language.</p></div>
+        <div><span class="eyebrow">02 / Connect</span><h3>See a real-world situation.</h3><p>Use simple examples to understand when a lesson helps and where it has limits.</p></div>
+        <div><span class="eyebrow">03 / Apply</span><h3>Know what to try next.</h3><p>Leave with a useful question, a clear next step, or a checklist you can use.</p></div>
       </div>
     </section>"""
-    return page("A living UX knowledge base", "Original, source-linked UX learning notes with practical applications and clear limits.", body)
+    return page("A practical UX playbook", "Our UX learning and recommendations, explained simply with practical examples and next steps.", body)
 
 
 def build(output):

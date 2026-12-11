@@ -50,25 +50,38 @@ class SiteTests(unittest.TestCase):
                         destination.feed(target.read_text(encoding="utf-8"))
                         self.assertIn(parts.fragment, destination.ids)
 
-    def test_note_credits_source_and_labels_interpretation(self):
+    def test_guide_leads_with_takeaway_and_keeps_reference_at_end(self):
         for note in self.notes:
             html = build.render_note(note)
             self.assertIn(note["source"]["url"], html)
-            self.assertIn("Source synthesis", html)
-            self.assertIn("Our application", html)
+            self.assertIn(build.text(note["takeaway"]), html)
+            self.assertLess(html.index('class="takeaway"'), html.index('class="note-section"'))
+            self.assertGreater(html.index('class="note-reference"'), html.rindex('class="note-section"'))
+            self.assertNotIn("Source synthesis", html)
+            self.assertNotIn("Start with the source", html)
+            self.assertEqual(html.count(note["source"]["url"]), 1)
             self.assertIn(note["reviewed"], html)
+
+    def test_practical_steps_are_ordered_and_escaped(self):
+        html = build.render_section({
+            "heading": "Try this",
+            "kind": "application",
+            "steps": ["First <observe>", "Then compare"],
+        })
+        self.assertIn('<ol class="practical-steps"><li>First &lt;observe&gt;</li><li>Then compare</li></ol>', html)
 
     def test_content_is_escaped_in_pages_and_search_attributes(self):
         note = deepcopy(self.notes[0])
         note["title"] = 'Unsafe <script>alert("x")</script>'
+        note["takeaway"] = "<img src=x onerror=alert(1)>"
         note["sections"][0]["paragraphs"] = ["<img src=x onerror=alert(1)>"]
         for html in (build.render_note(note), build.render_index([note])):
             self.assertNotIn("<script>alert", html)
             self.assertNotIn("<img src=x", html)
             self.assertIn("&lt;script&gt;", html)
 
-    def test_rejects_duplicate_slugs_unsafe_urls_and_unlabeled_sections(self):
-        for mutation in ("duplicate", "url", "kind", "slug"):
+    def test_rejects_invalid_content(self):
+        for mutation in ("duplicate", "url", "kind", "slug", "takeaway", "steps"):
             with self.subTest(mutation=mutation), tempfile.TemporaryDirectory() as temporary:
                 note = deepcopy(self.notes[0])
                 if mutation == "url":
@@ -77,6 +90,10 @@ class SiteTests(unittest.TestCase):
                     note["sections"][0]["kind"] = "unverified"
                 elif mutation == "slug":
                     note["slug"] = "../../outside"
+                elif mutation == "takeaway":
+                    note.pop("takeaway")
+                elif mutation == "steps":
+                    note["sections"][0]["steps"] = ["Valid step", ""]
                 folder = Path(temporary)
                 (folder / "note.json").write_text(json.dumps(note), encoding="utf-8")
                 if mutation == "duplicate":

@@ -1,7 +1,8 @@
 {
   "slug": "replace-with-unique-slug",
-  "title": "An original lesson-oriented title",
-  "summary": "One sentence about the decision this note helps with.",
+  "title": "A plain-language question this guide answers",
+  "summary": "Explain who this helps and when to use it.",
+  "takeaway": "The most useful lesson, in one or two short sentences.",
   "added": "2026-12-11",
   "reviewed": "2026-12-11",
   "tags": ["Research methods"],
@@ -14,17 +15,28 @@
   },
   "sections": [
     {
-      "heading": "The idea to keep",
+      "heading": "Where to start",
       "kind": "source",
-      "paragraphs": ["Write your own concise synthesis after reading the source."]
+      "paragraphs": ["Explain the idea in everyday language. Define unfamiliar terms when you first use them."]
     },
     {
-      "heading": "Put it to work",
+      "heading": "Our recommendations",
       "kind": "application",
-      "items": ["A practical question, checklist item, or clearly hypothetical example."]
+      "items": ["A specific recommendation and when it is useful."]
     },
     {
-      "heading": "Limits and open questions",
+      "heading": "Example: a familiar design problem",
+      "kind": "application",
+      "paragraphs": ["Introduce a clearly hypothetical situation, not invented research findings."],
+      "steps": ["A useful first step.", "What to try next.", "How to check whether it helps."]
+    },
+    {
+      "heading": "Try this next",
+      "kind": "application",
+      "items": ["A question or checklist item readers can use immediately."]
+    },
+    {
+      "heading": "Keep in mind",
       "kind": "application",
       "paragraphs": ["Explain what the source and this note do not establish."]
     }

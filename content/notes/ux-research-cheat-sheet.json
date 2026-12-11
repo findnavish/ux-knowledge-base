@@ -1,7 +1,8 @@
 {
   "slug": "ux-research-cheat-sheet",
-  "title": "Choose research by the decision, not the deliverable",
-  "summary": "A practical guide to deciding what to learn before building, while exploring solutions, and after launch.",
+  "title": "How to choose the right UX research",
+  "summary": "Not sure whether to interview users, test a design, or review feedback? Start with the question you need to answer.",
+  "takeaway": "Decide what you need to learn before choosing how to research it. Understand the problem first, try ideas early, and keep learning after launch.",
   "added": "2026-12-11",
   "reviewed": "2026-12-11",
   "tags": ["Research methods", "Product discovery", "Usability testing"],
@@ -14,73 +15,64 @@
   },
   "sections": [
     {
-      "heading": "The idea to keep",
+      "heading": "What do you need to find out?",
       "kind": "source",
       "paragraphs": [
-        "Research is a way to reduce uncertainty about a product decision, not a set of documents to produce. Begin with the question that could change your next move, then choose a method that can answer it.",
-        "NN/g groups research into Discover, Explore, Test, and Listen. These are useful lenses, not a mandatory sequence: one method can serve several stages, and learning after launch can reopen discovery."
-      ]
-    },
-    {
-      "heading": "Match the question to the evidence",
-      "kind": "source",
-      "paragraphs": [
-        "This condensed decision aid is our synthesis of the article, not a reproduction of its cheat sheet. The examples are starting points, not required activities."
+        "You do not need a complicated research plan to choose a starting point. Pick the question closest to your situation. You can move between these activities as you learn; they are not a fixed sequence."
       ],
       "table": {
-        "headers": ["Decision lens", "Question to resolve", "Useful starting evidence"],
+        "headers": ["Your question", "A useful starting point"],
         "rows": [
-          ["Discover", "Is this a meaningful problem in people's real context?", "Observe work, interview users, and review existing research."],
-          ["Explore", "Which approach fits the task and how people organize information?", "Compare prototypes; use task analysis, card sorting, or tree testing as appropriate."],
-          ["Test", "Can intended users complete important tasks with this design?", "Observe task attempts; assess accessibility; benchmark outcomes when needed."],
-          ["Listen", "What changes or recurring problems deserve investigation?", "Review feedback, support patterns, search behavior, and product metrics."]
+          ["What problem should we solve?", "Talk to users and watch how they handle the task today. Look for difficulties, workarounds, and unmet needs."],
+          ["Which idea should we try?", "Compare prototypes: rough versions of possible designs. Ask people to try the same task with each."],
+          ["Is this design easy to use?", "Run a usability test: watch people attempt a realistic task. Notice where they hesitate, get stuck, or make mistakes."],
+          ["What needs improving after launch?", "Review support requests, feedback, and usage patterns. Follow up with users to understand what is behind the numbers."]
         ]
       }
     },
     {
-      "heading": "Principles worth carrying into projects",
-      "kind": "source",
+      "heading": "Our recommendations",
+      "kind": "application",
       "items": [
-        "Check the need before committing to a solution. Faster implementation does not make an unverified problem worth solving.",
-        "Test behavior, not just preference. Watch people attempt realistic tasks rather than treating approval of a concept as proof it works.",
-        "For usability improvements to an existing product, NN/g prioritizes qualitative usability testing when only one activity is possible. That recommendation is not a universal rule for every research question.",
-        "Combine complementary evidence. Analytics and experiments can expose patterns or differences, while qualitative research can help explain them. An expert review is useful but is not a substitute for observing users.",
-        "Make research continuous and actionable. Involve decision makers, connect findings to design choices, consider accessibility throughout, and protect participant data.",
-        "Use AI to support reviewed preparation and analysis, not to manufacture user evidence or remove the team from learning directly from people."
+        "Start with the problem, not a feature. Being able to build something quickly does not mean people need it.",
+        "Watch what people do. Liking a design is different from being able to complete a task with it.",
+        "If an existing experience is hard to use, start by watching users attempt its important tasks.",
+        "Use numbers to spot a problem and conversations or observation to investigate why it happens.",
+        "Include people with different access needs. An expert review can help find issues, but it does not replace learning from users.",
+        "Let AI help draft plans or organize feedback. Check its output, use approved tools, and do not treat generated responses as real user evidence."
       ]
     },
     {
-      "heading": "A small research brief",
+      "heading": "Example: people leave during setup",
       "kind": "application",
       "paragraphs": [
-        "Before choosing a method, answer these questions in a project brief. This is our working practice derived from the reading, not an NN/g template."
+        "Imagine people keep leaving halfway through account setup. The team wants to add an AI helper. Here is how we would approach it:"
       ],
-      "items": [
-        "Decision: What will we choose, change, or stop as a result?",
-        "Uncertainty: What do we currently assume, and what evidence would challenge it?",
-        "Participants and context: Whose tasks matter, and who might otherwise be excluded?",
-        "Method: What can this method reveal, and what will remain unknown?",
-        "Evidence and action: What will we record, who will review it, and how will it affect the next iteration?",
-        "Safeguards: What consent, data minimization, access controls, and approved tools are needed?"
+      "steps": [
+        "Find the difficulty. Watch people try setup and review common support questions. Do not assume the missing helper is the problem.",
+        "Try a focused change. If people cannot understand a label, compare a clearer label with the helper idea before building either fully.",
+        "Check whether it helps. Ask users to complete setup with the revised design. Watch for confusion and whether they finish.",
+        "Keep listening. After release, review feedback and completion patterns to see whether the original difficulty remains."
       ]
     },
     {
-      "heading": "Worked example: a confusing onboarding flow",
+      "heading": "Before your next design change",
+      "kind": "application",
+      "items": [
+        "What decision will this research help us make?",
+        "What are we assuming, and what would change our minds?",
+        "Whose experience do we need to understand? Who might we be leaving out?",
+        "What is the simplest useful way to learn about this question?",
+        "What would count as an improvement, and who will act on what we learn?",
+        "Do we have consent, and are we collecting only the data we need?"
+      ]
+    },
+    {
+      "heading": "Keep in mind",
       "kind": "application",
       "paragraphs": [
-        "Suppose a team proposes an AI assistant because people abandon onboarding. The abandonment metric identifies a symptom; it does not establish that an assistant is the right remedy.",
-        "Start by reviewing support themes and observing relevant users attempting setup. If unfamiliar terminology is the obstacle, explore clearer labels and a simpler flow alongside the assistant concept. Compare realistic task attempts, not votes for a preferred mockup.",
-        "Evaluate the promising approach for task completion and accessibility, then monitor whether the original problem persists after release. These are hypothetical steps, not findings from an actual study."
-      ]
-    },
-    {
-      "heading": "Limits and open questions",
-      "kind": "application",
-      "items": [
-        "This is a secondary learning note from one practitioner article, not independent research or evidence about our own users.",
-        "The article is a method-selection overview. A real study still needs an appropriate protocol, recruitment strategy, analysis plan, and ethical handling of data.",
-        "We have not evaluated the article's linked resources. Follow the original source for further reading rather than treating every linked claim as independently verified.",
-        "For future reading: how should we select participants, assess evidence quality, and decide when we have learned enough to act?"
+        "A design can be easy to use and still solve the wrong problem. Testing a screen does not, by itself, prove that the feature is needed.",
+        "These are working recommendations, not findings about your users. The setup example is hypothetical. Adapt the approach to your users, risks, and constraints."
       ]
     }
   ]
